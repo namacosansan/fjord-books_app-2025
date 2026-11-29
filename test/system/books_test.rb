@@ -23,7 +23,7 @@ class BooksTest < ApplicationSystemTestCase
 
     assert_difference 'Book.count', 1 do
       click_button '登録する'
-      assert_current_path %r{\A/books/\d+\z}
+      assert_current_path book_path(Book.last)
       assert_text 'システムテストの学習'
     end
   end
