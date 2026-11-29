@@ -58,6 +58,7 @@ class ReportTest < ActiveSupport::TestCase
 
     assert_equal [100], report.mentioning_reports.ids
   end
+
   test '自分自身の日報URLは言及先に登録されない' do
     report = reports(:report_a)
 
