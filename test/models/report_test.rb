@@ -19,7 +19,7 @@ class ReportTest < ActiveSupport::TestCase
 
   test 'created_onは作成日を返す' do
     report = Report.new(
-      created_at: Time.zone.local(2026, 11, 15, 0, 30)
+      created_at: "2026-11-15 00:30".in_time_zone
     )
 
     assert_equal Date.new(2026, 11, 15), report.created_on
