@@ -26,7 +26,7 @@ class ReportTest < ActiveSupport::TestCase
   end
 
   test '本文に日報URLがあるとき言及先が保存される' do
-    report = reports(:report_a)
+    report = reports(:a)
 
     report.update!(
       content: 'http://localhost:3000/reports/100'
