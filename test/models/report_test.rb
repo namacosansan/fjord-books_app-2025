@@ -22,7 +22,7 @@ class ReportTest < ActiveSupport::TestCase
       created_at: "2026-11-15 00:30".in_time_zone
     )
 
-    assert_equal Date.new(2026, 11, 15), report.created_on
+    assert_equal "2026-11-15".to_date, report.created_on
   end
 
   test '本文に日報URLがあるとき言及先が保存される' do
