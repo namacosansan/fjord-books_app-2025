@@ -4,17 +4,17 @@ require 'application_system_test_case'
 
 class BooksTest < ApplicationSystemTestCase
   setup do
-    @book = books(:one)
+    @book = books(:test_1)
+    login
   end
 
   test '本一覧を表示できる' do
-    login
     visit books_url
     assert_selector 'h1', text: '本の一覧'
+    assert_text 'Rubyの本'
   end
 
   test '本を作成できる' do
-    login
     visit books_url
     click_on '本の新規作成'
 
@@ -29,8 +29,7 @@ class BooksTest < ApplicationSystemTestCase
   end
 
   test '本を編集できる' do
-    login
-    visit book_url(@book)
+        visit book_url(@book)
     click_on 'この本を編集'
 
     fill_in 'タイトル', with: 'システムテストの編集'
@@ -45,13 +44,12 @@ class BooksTest < ApplicationSystemTestCase
   end
 
   test '本を削除できる' do
-    login
     visit book_url(@book)
     assert_difference 'Book.count', -1 do
       click_on 'この本を削除'
       assert_selector 'h1', text: '本の一覧'
     end
 
-    assert_no_text @book.title
+    assert_no_text 'Rubyの本'
   end
 end
