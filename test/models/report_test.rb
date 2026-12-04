@@ -19,10 +19,10 @@ class ReportTest < ActiveSupport::TestCase
 
   test 'created_onは作成日を返す' do
     report = Report.new(
-      created_at: "2026-11-15 00:30".in_time_zone
+      created_at: '2026-11-15 00:30'.in_time_zone
     )
 
-    assert_equal "2026-11-15".to_date, report.created_on
+    assert_equal '2026-11-15'.to_date, report.created_on
   end
 
   test '本文の日報URLから言及先が保存され、URLを削除すると解除される' do
