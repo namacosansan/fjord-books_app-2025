@@ -4,7 +4,7 @@ require 'application_system_test_case'
 
 class BooksTest < ApplicationSystemTestCase
   setup do
-    @book = books(:test_1)
+    @book = books(:test1)
     login
   end
 
@@ -30,7 +30,7 @@ class BooksTest < ApplicationSystemTestCase
   end
 
   test '本を編集できる' do
-        visit book_url(@book)
+    visit book_url(@book)
     click_on 'この本を編集'
 
     fill_in 'タイトル', with: 'システムテストの編集'
