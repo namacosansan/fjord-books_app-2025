@@ -4,13 +4,13 @@ require 'test_helper'
 
 class ReportTest < ActiveSupport::TestCase
   test '日報の作成者は編集できる' do
-    user = User.new(name: 'Alice')
+    user = users(:alice)
     report = user.reports.build
     assert_equal true, report.editable?(user)
   end
 
   test '日報の作成者以外は編集できない' do
-    user = User.new(name: 'Alice')
+    user = users(:alice)
     other_user = User.new(name: 'Bob')
     report = user.reports.build
 
