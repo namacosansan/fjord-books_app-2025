@@ -11,6 +11,7 @@ class UserTest < ActiveSupport::TestCase
 
     assert_equal 'Alice', user.name_or_email
   end
+
   test '名前がない場合はemailを返す' do
     user = User.new(
       name: '   ',
