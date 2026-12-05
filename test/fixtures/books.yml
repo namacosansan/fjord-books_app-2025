@@ -1,5 +1,5 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-test1:
+ruby_book:
   title: Rubyの本
   memo: Railsのテスト学習用

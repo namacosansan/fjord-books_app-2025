@@ -26,8 +26,8 @@ class ReportTest < ActiveSupport::TestCase
   end
 
   test '本文の日報URLから言及先が保存され、URLを削除すると解除される' do
-    report = reports(:mention_source)
-    mentioned_report = reports(:mention_target)
+    report = reports(:ruby_study_report)
+    mentioned_report = reports(:rails_study_report)
 
     report.update!(
       content: "http://localhost:3000/reports/#{mentioned_report.id}"
@@ -43,17 +43,18 @@ class ReportTest < ActiveSupport::TestCase
   end
 
   test '同じ日報URLが複数あっても言及先は重複しない' do
-    report = reports(:mention_source)
+    report = reports(:ruby_study_report)
+    mentioned_report = reports(:rails_study_report)
 
     report.update!(
-      content: 'http://localhost:3000/reports/100 http://localhost:3000/reports/100'
+      content: "http://localhost:3000/reports/#{mentioned_report.id} http://localhost:3000/reports/#{mentioned_report.id}"
     )
 
-    assert_equal [100], report.mentioning_reports.ids
+    assert_equal [mentioned_report.id], report.mentioning_reports.ids
   end
 
   test '自分自身の日報URLは言及先に登録されない' do
-    report = reports(:mention_source)
+    report = reports(:ruby_study_report)
 
     report.update!(
       content: "http://localhost:3000/reports/#{report.id}"

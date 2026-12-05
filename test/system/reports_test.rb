@@ -4,7 +4,7 @@ require 'application_system_test_case'
 
 class ReportsTest < ApplicationSystemTestCase
   setup do
-    @report = reports(:mention_source)
+    @report = reports(:ruby_study_report)
   end
 
   test '日報一覧を表示できる' do

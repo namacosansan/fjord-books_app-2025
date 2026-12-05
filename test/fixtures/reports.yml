@@ -1,12 +1,11 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-mention_source:
+ruby_study_report:
   title: "今日の学習"
   content: "Rubyの勉強をしました"
   user: namaco
 
-mention_target:
-  id: 100
+rails_study_report:
   title: "昨日の学習"
   content: "Railsの勉強をしました"
   user: namaco
