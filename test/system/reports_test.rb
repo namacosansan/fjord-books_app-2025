@@ -23,7 +23,8 @@ class ReportsTest < ApplicationSystemTestCase
 
     assert_difference 'Report.count', 1 do
       click_button '登録する'
-      assert_current_path %r{\A/reports/\d+\z}
+      assert_text '日報が作成されました。'
+      assert_current_path report_path(Report.last)
       assert_text 'システムテストの学習'
     end
   end
