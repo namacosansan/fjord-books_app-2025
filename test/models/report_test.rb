@@ -6,13 +6,12 @@ class ReportTest < ActiveSupport::TestCase
   test '日報の作成者は編集できる' do
     user = users(:alice)
     report = user.reports.build
-    assert_equal true, report.editable?(user)
+    assert report.editable?(user)
   end
 
   test '日報の作成者以外は編集できない' do
-    user = users(:alice)
+    report = reports(:ruby_study)
     other_user = User.new(name: 'Bob')
-    report = user.reports.build
 
     assert_equal false, report.editable?(other_user)
   end
@@ -26,8 +25,8 @@ class ReportTest < ActiveSupport::TestCase
   end
 
   test '本文の日報URLから言及先が保存され、URLを削除すると解除される' do
-    report = reports(:ruby_study_report)
-    mentioned_report = reports(:rails_study_report)
+    report = reports(:ruby_study)
+    mentioned_report = reports(:rails_study)
 
     report.update!(
       content: "http://localhost:3000/reports/#{mentioned_report.id}"
@@ -43,18 +42,17 @@ class ReportTest < ActiveSupport::TestCase
   end
 
   test '同じ日報URLが複数あっても言及先は重複しない' do
-    report = reports(:ruby_study_report)
-    mentioned_report = reports(:rails_study_report)
+    report = reports(:ruby_study)
+    mentioned_report = reports(:rails_study)
 
-    report.update!(
-      content: "http://localhost:3000/reports/#{mentioned_report.id} http://localhost:3000/reports/#{mentioned_report.id}"
-    )
+    url = "http://localhost:3000/reports/#{mentioned_report.id}"
+    report.update!(content: "#{url} #{url}")
 
     assert_equal [mentioned_report.id], report.mentioning_reports.ids
   end
 
   test '自分自身の日報URLは言及先に登録されない' do
-    report = reports(:ruby_study_report)
+    report = reports(:ruby_study)
 
     report.update!(
       content: "http://localhost:3000/reports/#{report.id}"

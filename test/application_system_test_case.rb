@@ -17,10 +17,10 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   def login
     visit new_user_session_path
 
-    fill_in 'Eメール', with: 'namaco@example.com'
+    fill_in 'Eメール', with: 'alice@example.com'
     fill_in 'パスワード', with: 'password'
 
     click_button 'ログイン'
-    assert_text 'Namaco としてログイン中'
+    assert_text 'Alice としてログイン中'
   end
 end

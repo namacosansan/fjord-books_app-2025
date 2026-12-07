@@ -4,13 +4,15 @@ require 'application_system_test_case'
 
 class ReportsTest < ApplicationSystemTestCase
   setup do
-    @report = reports(:ruby_study_report)
+    @report = reports(:rails_study)
   end
 
   test '日報一覧を表示できる' do
     login
     visit reports_url
     assert_selector 'h1', text: '日報の一覧'
+    assert_text '今日の学習'
+    assert_text '昨日の学習'
   end
 
   test '日報を作成できる' do

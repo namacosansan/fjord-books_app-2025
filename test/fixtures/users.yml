@@ -1,10 +1,6 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-namaco:
-  name: "Namaco"
-  email: "namaco@example.com"
-  encrypted_password: <%= Devise::Encryptor.digest(User, 'password') %>
-
 alice:
   name: Alice
   email: alice@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password') %>
