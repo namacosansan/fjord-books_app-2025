@@ -5,7 +5,7 @@ require 'test_helper'
 class ReportTest < ActiveSupport::TestCase
   test '日報の作成者は編集できる' do
     user = users(:alice)
-    report = user.reports.build
+    report = reports(:ruby_study)
     assert report.editable?(user)
   end
 
@@ -59,5 +59,33 @@ class ReportTest < ActiveSupport::TestCase
     )
 
     assert_empty report.mentioning_reports
+  end
+
+  test '存在しない日報URLは言及先に登録されない' do
+    report = reports(:ruby_study)
+    mentioned_report = reports(:rails_study)
+    missing_id = Report.maximum(:id) + 1
+
+    existing_url = "http://localhost:3000/reports/#{mentioned_report.id}"
+    missing_url = "http://localhost:3000/reports/#{missing_id}"
+    report.update!(content: "#{existing_url} #{missing_url}")
+
+    assert_equal [mentioned_report.id], report.reload.mentioning_report_ids
+  end
+
+  test '異なる日報URLが複数あると、それぞれが言及先に登録される' do
+    report = reports(:ruby_study)
+    rails_report = reports(:rails_study)
+    testing_report = report.user.reports.create!(
+      title: 'テストの学習',
+      content: 'Minitestの勉強をしました'
+    )
+
+    rails_url = "http://localhost:3000/reports/#{rails_report.id}"
+    testing_url = "http://localhost:3000/reports/#{testing_report.id}"
+    report.update!(content: "#{rails_url} #{testing_url}")
+
+    expected_ids = [rails_report.id, testing_report.id].sort
+    assert_equal expected_ids, report.reload.mentioning_report_ids.sort
   end
 end

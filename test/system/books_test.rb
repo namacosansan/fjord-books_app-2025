@@ -24,9 +24,10 @@ class BooksTest < ApplicationSystemTestCase
     assert_difference 'Book.count', 1 do
       click_button '登録する'
       assert_text '本が作成されました。'
-      assert_current_path book_path(Book.last)
-      assert_text 'システムテストの学習'
     end
+
+    assert_current_path book_path(Book.last)
+    assert_text 'システムテストの学習'
   end
 
   test '本を編集できる' do
@@ -48,9 +49,9 @@ class BooksTest < ApplicationSystemTestCase
     visit book_url(@book)
     assert_difference 'Book.count', -1 do
       click_on 'この本を削除'
-      assert_selector 'h1', text: '本の一覧'
+      assert_text '本が削除されました。'
     end
-
+    assert_selector 'h1', text: '本の一覧'
     assert_no_text 'Rubyの本'
   end
 end

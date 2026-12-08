@@ -5,10 +5,10 @@ require 'application_system_test_case'
 class ReportsTest < ApplicationSystemTestCase
   setup do
     @report = reports(:rails_study)
+    login
   end
 
   test '日報一覧を表示できる' do
-    login
     visit reports_url
     assert_selector 'h1', text: '日報の一覧'
     assert_text '今日の学習'
@@ -16,7 +16,6 @@ class ReportsTest < ApplicationSystemTestCase
   end
 
   test '日報を作成できる' do
-    login
     visit reports_url
     click_on '日報の新規作成'
 
@@ -26,13 +25,13 @@ class ReportsTest < ApplicationSystemTestCase
     assert_difference 'Report.count', 1 do
       click_button '登録する'
       assert_text '日報が作成されました。'
-      assert_current_path report_path(Report.last)
-      assert_text 'システムテストの学習'
     end
+
+    assert_current_path report_path(Report.last)
+    assert_text 'システムテストの学習'
   end
 
   test '日報を編集できる' do
-    login
     visit report_url(@report)
     click_on 'この日報を編集'
 
@@ -47,13 +46,12 @@ class ReportsTest < ApplicationSystemTestCase
   end
 
   test '日報を削除できる' do
-    login
     visit report_url(@report)
     assert_difference 'Report.count', -1 do
       click_on 'この日報を削除'
-      assert_selector 'h1', text: '日報の一覧'
+      assert_text '日報が削除されました。'
     end
-
-    assert_no_text @report.title
+    assert_selector 'h1', text: '日報の一覧'
+    assert_no_text '昨日の学習'
   end
 end
